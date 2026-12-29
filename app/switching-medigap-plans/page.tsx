@@ -167,6 +167,13 @@ export default function Page() {
             widely described as year-round guaranteed issue and is not: each insurer picks one
             month a year, and only Plan A has to be offered in it.
           </p>
+          <p>
+            The map is still moving. <strong>New Mexico</strong>&rsquo;s birthday rule takes effect
+            on 1 January 2027, and Delaware, Indiana, Rhode Island, Virginia, West Virginia and
+            Wyoming all added a rule in 2025 or 2026. <strong>Indiana</strong> shows why the label
+            alone misleads: its window moves you to a different insurer, but only into the same
+            plan letter.
+          </p>
 
           <h2>The two traps in the mechanics</h2>
           <p>

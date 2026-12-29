@@ -31,13 +31,14 @@ export interface StateInfo {
 }
 
 /**
- * `rules` values:
- *   standard          — federal baseline; medical underwriting outside GI windows
- *   birthday          — annual birthday window to switch to equal/lesser benefits
- *   anniversary       — annual window tied to the policy anniversary
- *   continuous        — year-round guaranteed issue
- *   waiver            — year-round switching between plans of equal/lesser benefit
- *   state-standardized— MA, MN and WI use their own plan sets, not A-N
+ * `rules` values (the type is SwitchingKind in lib/switching-rules.ts):
+ *   federal-only            — federal baseline; medical underwriting outside GI windows
+ *   birthday                — annual window around the birthday (terms vary by state)
+ *   anniversary             — annual window tied to the policy anniversary
+ *   year-round              — guaranteed issue or switching at any time
+ *   annual-designated-month — one insurer-chosen month a year (Maine)
+ *   annual-window           — a fixed annual window not tied to the birthday (Rhode Island)
+ *   state-standardized      — MA, MN and WI use their own plan sets, not A-N
  */
 export const STATES: readonly StateInfo[] = [
   { slug: "alabama", abbr: "AL", name: "Alabama", rules: "federal-only", licensed: false },
@@ -47,20 +48,20 @@ export const STATES: readonly StateInfo[] = [
   { slug: "california", abbr: "CA", name: "California", rules: "birthday", licensed: true },
   { slug: "colorado", abbr: "CO", name: "Colorado", rules: "federal-only", licensed: true },
   { slug: "connecticut", abbr: "CT", name: "Connecticut", rules: "year-round", licensed: false },
-  { slug: "delaware", abbr: "DE", name: "Delaware", rules: "federal-only", licensed: false },
+  { slug: "delaware", abbr: "DE", name: "Delaware", rules: "birthday", licensed: false },
   { slug: "district-of-columbia", abbr: "DC", name: "District of Columbia", rules: "federal-only", licensed: false },
   { slug: "florida", abbr: "FL", name: "Florida", rules: "federal-only", licensed: true },
   { slug: "georgia", abbr: "GA", name: "Georgia", rules: "federal-only", licensed: true },
   { slug: "hawaii", abbr: "HI", name: "Hawaii", rules: "federal-only", licensed: false },
   { slug: "idaho", abbr: "ID", name: "Idaho", rules: "birthday", licensed: false },
   { slug: "illinois", abbr: "IL", name: "Illinois", rules: "birthday", licensed: false },
-  { slug: "indiana", abbr: "IN", name: "Indiana", rules: "federal-only", licensed: false },
+  { slug: "indiana", abbr: "IN", name: "Indiana", rules: "birthday", licensed: false },
   { slug: "iowa", abbr: "IA", name: "Iowa", rules: "federal-only", licensed: false },
   { slug: "kansas", abbr: "KS", name: "Kansas", rules: "federal-only", licensed: false },
   { slug: "kentucky", abbr: "KY", name: "Kentucky", rules: "birthday", licensed: false },
   { slug: "louisiana", abbr: "LA", name: "Louisiana", rules: "birthday", licensed: false },
   { slug: "maine", abbr: "ME", name: "Maine", rules: "annual-designated-month", licensed: false },
-  { slug: "maryland", abbr: "MD", name: "Maryland", rules: "federal-only", licensed: false },
+  { slug: "maryland", abbr: "MD", name: "Maryland", rules: "birthday", licensed: false },
   { slug: "massachusetts", abbr: "MA", name: "Massachusetts", rules: "state-standardized", licensed: false },
   { slug: "michigan", abbr: "MI", name: "Michigan", rules: "federal-only", licensed: false },
   { slug: "minnesota", abbr: "MN", name: "Minnesota", rules: "state-standardized", licensed: true },
@@ -71,7 +72,7 @@ export const STATES: readonly StateInfo[] = [
   { slug: "nevada", abbr: "NV", name: "Nevada", rules: "birthday", licensed: true },
   { slug: "new-hampshire", abbr: "NH", name: "New Hampshire", rules: "federal-only", licensed: false },
   { slug: "new-jersey", abbr: "NJ", name: "New Jersey", rules: "federal-only", licensed: false },
-  { slug: "new-mexico", abbr: "NM", name: "New Mexico", rules: "federal-only", licensed: true },
+  { slug: "new-mexico", abbr: "NM", name: "New Mexico", rules: "birthday", licensed: true },
   { slug: "new-york", abbr: "NY", name: "New York", rules: "year-round", licensed: false },
   { slug: "north-carolina", abbr: "NC", name: "North Carolina", rules: "federal-only", licensed: true },
   { slug: "north-dakota", abbr: "ND", name: "North Dakota", rules: "federal-only", licensed: false },
@@ -79,18 +80,18 @@ export const STATES: readonly StateInfo[] = [
   { slug: "oklahoma", abbr: "OK", name: "Oklahoma", rules: "birthday", licensed: false },
   { slug: "oregon", abbr: "OR", name: "Oregon", rules: "birthday", licensed: false },
   { slug: "pennsylvania", abbr: "PA", name: "Pennsylvania", rules: "federal-only", licensed: false },
-  { slug: "rhode-island", abbr: "RI", name: "Rhode Island", rules: "federal-only", licensed: false },
+  { slug: "rhode-island", abbr: "RI", name: "Rhode Island", rules: "annual-window", licensed: false },
   { slug: "south-carolina", abbr: "SC", name: "South Carolina", rules: "federal-only", licensed: true },
   { slug: "south-dakota", abbr: "SD", name: "South Dakota", rules: "federal-only", licensed: false },
   { slug: "tennessee", abbr: "TN", name: "Tennessee", rules: "federal-only", licensed: true },
   { slug: "texas", abbr: "TX", name: "Texas", rules: "federal-only", licensed: true },
-  { slug: "utah", abbr: "UT", name: "Utah", rules: "federal-only", licensed: true },
+  { slug: "utah", abbr: "UT", name: "Utah", rules: "birthday", licensed: true },
   { slug: "vermont", abbr: "VT", name: "Vermont", rules: "federal-only", licensed: false },
-  { slug: "virginia", abbr: "VA", name: "Virginia", rules: "federal-only", licensed: false },
+  { slug: "virginia", abbr: "VA", name: "Virginia", rules: "birthday", licensed: false },
   { slug: "washington", abbr: "WA", name: "Washington", rules: "year-round", licensed: true },
-  { slug: "west-virginia", abbr: "WV", name: "West Virginia", rules: "federal-only", licensed: false },
+  { slug: "west-virginia", abbr: "WV", name: "West Virginia", rules: "birthday", licensed: false },
   { slug: "wisconsin", abbr: "WI", name: "Wisconsin", rules: "state-standardized", licensed: false },
-  { slug: "wyoming", abbr: "WY", name: "Wyoming", rules: "federal-only", licensed: false },
+  { slug: "wyoming", abbr: "WY", name: "Wyoming", rules: "birthday", licensed: false },
 ];
 
 const BY_SLUG = new Map(STATES.map((s) => [s.slug, s]));
