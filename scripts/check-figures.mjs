@@ -30,7 +30,10 @@ const current = new Date().getUTCFullYear();
 // Every year in the table must carry a source and an accessed date.
 const years = [...src.matchAll(/^\s{2}(\d{4}):\s*\{/gm)].map((x) => Number(x[1]));
 const missingSource = years.filter((y) => {
-  const block = src.slice(src.indexOf(`  ${y}: {`), src.indexOf("},", src.indexOf(`  ${y}: {`)));
+  // A year block closes at the first "}," at two-space indent; nested objects
+  // (highDeductibleMedigap) close deeper and do not end it.
+  const start = src.indexOf(`  ${y}: {`);
+  const block = src.slice(start, src.indexOf("\n  },", start));
   return !/sourceUrl:\s*"https:\/\//.test(block) || !/accessed:\s*"\d{4}-\d{2}-\d{2}"/.test(block);
 });
 

@@ -124,6 +124,7 @@ app/
     [state]/page.tsx                           state overview (51 pages)
     [state]/[plan]/page.tsx                    state x plan template (102 pages)
   medigap-plans/page.tsx, [plan]/page.tsx      plan explainers (12 pages)
+  medicare-costs/page.tsx                      current-year official amounts + FAQ (evergreen URL)
   turning-65/page.tsx, [state]/page.tsx        enrollment timing (15 licensed states)
   why-did-my-medigap-premium-increase/         the highest-intent page on the site
   how-medigap-rates-work/, what-is-a-closed-block/

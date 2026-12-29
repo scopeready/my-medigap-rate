@@ -6,7 +6,9 @@ import { STATES } from "@/lib/states";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicareCosts } from "@/components/MedicareCosts";
 import { ArticleMeta } from "@/components/ArticleMeta";
-import { CURRENT_FIGURE_YEAR } from "@/lib/medicare-figures";
+import { Faq, type FaqItem } from "@/components/Faq";
+import { CURRENT_FIGURES, PREVIOUS_FIGURES, dollars } from "@/lib/medicare-figures";
+import type { PlanInfo } from "@/lib/plans";
 import { SITE } from "@/lib/site";
 
 interface Props {
@@ -24,16 +26,59 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPlan(plan);
   if (!p) return {};
   return {
-    title: `Medigap ${p.name}: coverage and ${CURRENT_FIGURE_YEAR} costs`,
-    description: `${p.summary} What ${p.name} covers, what you still pay against the ${CURRENT_FIGURE_YEAR} Medicare deductibles, and where to read its rate-filing history state by state.`,
+    title: `Medigap ${p.name} (${CURRENT_FIGURES.year}): what it covers and what you still pay`,
+    description: `${p.summary} What Medicare Supplement ${p.name} covers in ${CURRENT_FIGURES.year}, what you still pay, who can buy it, and its rate-filing history state by state.`,
     alternates: { canonical: `/medigap-plans/${p.slug}` },
     openGraph: {
-      title: `Medigap ${p.name} (${CURRENT_FIGURE_YEAR}) | ${SITE.name}`,
+      title: `Medigap ${p.name} (${CURRENT_FIGURES.year}) | ${SITE.name}`,
       description: p.summary,
       url: `${SITE.url}/medigap-plans/${p.slug}`,
       type: "article",
     },
   };
+}
+
+const isHighDeductible = (p: PlanInfo) => p.slug.startsWith("high-deductible-");
+const leavesPartBDeductible = (p: PlanInfo) =>
+  p.youStillPay.some((x) => x.startsWith("The Part B annual deductible"));
+
+/**
+ * Questions people actually type about a plan letter, answered from the plan
+ * data and the official figures file — never from hand-written numbers, so the
+ * answers move with CURRENT_FIGURE_YEAR.
+ */
+function planFaq(p: PlanInfo): FaqItem[] {
+  const f = CURRENT_FIGURES;
+  const items: FaqItem[] = [
+    {
+      q: `What does Medigap ${p.name} not cover?`,
+      a: `With ${p.name} you still pay: ${p.youStillPay.join("; ")}. Like every Medigap plan, it does not cover prescription drugs (that is Part D), routine dental, vision or hearing care, or long-term custodial care.`,
+    },
+    {
+      q: `Can someone new to Medicare buy ${p.name}?`,
+      a: p.openToNewlyEligible
+        ? `Yes. ${p.name} is open to people who became eligible for Medicare on or after 1 January 2020. Outside your six-month Medigap open enrollment period, and without a guaranteed issue right, an insurer in most states may use medical underwriting.`
+        : `No. ${p.name} pays the Part B deductible, so federal law closed it to anyone first eligible for Medicare on or after 1 January 2020. People eligible before that date can keep it or still buy it where a carrier offers it.`,
+    },
+  ];
+  if (isHighDeductible(p) && f.highDeductibleMedigap) {
+    items.unshift({
+      q: `What is the ${p.name} deductible in ${f.year}?`,
+      a: `${dollars(f.highDeductibleMedigap.amount)} for ${f.year}, as set by CMS. You pay Medicare-covered costs up to that amount, the ${dollars(f.partBDeductible)} Part B deductible included, before the plan begins to pay.`,
+    });
+  } else if (leavesPartBDeductible(p)) {
+    items.unshift({
+      q: `How much is the Part B deductible ${p.name} leaves you to pay in ${f.year}?`,
+      a: `${dollars(f.partBDeductible)} for ${f.year}${
+        PREVIOUS_FIGURES ? ` (${dollars(PREVIOUS_FIGURES.partBDeductible)} in ${PREVIOUS_FIGURES.year})` : ""
+      }. It is set by Medicare, not by the insurance company, and you pay it once a calendar year before Part B starts paying.`,
+    });
+  }
+  items.push({
+    q: `Does ${p.name} cost the same with every insurance company?`,
+    a: `No. The benefits of ${p.name} are standardized by federal law, so they are identical whoever sells it, but each insurer files its own premiums with the state. Price, rating method and the insurer's rate-increase history on its ${p.name} block are what differ.`,
+  });
+  return items;
 }
 
 const POPULAR = ["arizona", "nevada", "texas", "florida", "georgia", "tennessee"];
@@ -44,6 +89,8 @@ export default async function PlanPage({ params }: Props) {
   if (!p) notFound();
 
   const routed = ROUTED_PLANS.some((r) => r.slug === p.slug);
+
+  const faq = planFaq(p);
 
   return (
     <section className="section">
@@ -82,7 +129,7 @@ export default async function PlanPage({ params }: Props) {
             coinsurance, so the plan only means something once you know what those are. These are
             set by Medicare and change every year; no policy you buy changes them.
           </p>
-          <MedicareCosts />
+          <MedicareCosts showHighDeductible={isHighDeductible(p)} />
 
           <h2>Who can buy it</h2>
           <p>
@@ -152,6 +199,9 @@ export default async function PlanPage({ params }: Props) {
             </p>
           </>
         )}
+
+        <h2>{p.name}: common questions</h2>
+        <Faq items={faq} />
 
         <h2>Other plans</h2>
         <ul>

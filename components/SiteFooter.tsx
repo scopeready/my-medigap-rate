@@ -32,6 +32,7 @@ export function SiteFooter() {
               <li><Link href="/medigap-loss-ratios-explained">Loss ratios explained</Link></li>
               <li><Link href="/switching-medigap-plans">Switching plans</Link></li>
               <li><Link href="/turning-65">Turning 65</Link></li>
+              <li><Link href="/medicare-costs">Medicare costs this year</Link></li>
             </ul>
           </div>
           <div>

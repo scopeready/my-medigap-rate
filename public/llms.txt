@@ -56,6 +56,9 @@ Explainers
 - /what-is-a-closed-block: why an old block spirals while a newer one stays cheap
 - /medigap-loss-ratios-explained: what a loss ratio is and what a high one signals
 - /switching-medigap-plans: underwriting, guaranteed issue, and state switching rights
+- /medicare-costs: the official Part A and Part B premiums and deductibles for the
+  current year, against the prior year, with the CMS source, plus the High-Deductible
+  Plan F/G deductible and which Medigap plans pay each amount
 - /turning-65: enrollment timing and the one-time Medigap open enrollment period
 - /turning-65/{state}: state-specific enrollment and switching rules
 
