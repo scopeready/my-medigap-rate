@@ -320,7 +320,7 @@ export default async function StatePlanPage({ params }: Props) {
               <p style={{ marginBottom: ".9rem" }}>
                 {s.licensed
                   ? `A licensed agent can walk through ${p.name} options in ${s.name} with you.`
-                  : `We are not licensed in ${s.name}, so we cannot write a policy here — but we can point you at the free state counseling program.`}
+                  : `We are not licensed in ${s.name}, so we cannot write a policy here — but we can introduce you to a contracted agent licensed in ${s.name}, or point you to the free state counseling program (SHIP).`}
               </p>
               <Link href="/contact" className="btn btn--primary">
                 {s.licensed ? "Talk to a person" : "Get pointed in the right direction"}

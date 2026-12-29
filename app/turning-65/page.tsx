@@ -140,7 +140,7 @@ export default function Page() {
                 <tr>
                   <th scope="row">Does it come back?</th>
                   <td>No — special enrollment periods only</td>
-                  <td>No — guaranteed issue rights only</td>
+                  <td>No — guaranteed issue rights or a state switching rule only</td>
                 </tr>
               </tbody>
             </table>
@@ -189,7 +189,7 @@ export default function Page() {
 
           <h2>One thing that has changed</h2>
           <p>
-            If you turned 65 on or after 1 January 2020, Plan C and Plan F are not available to you.
+            If you first became eligible for Medicare on or after 1 January 2020, Plan C and Plan F are not available to you.
             Policies sold to people newly eligible from that date are not permitted to cover the
             Part B deductible.
             <Cite id="medigap-compare" /> People who were eligible before that date keep those plans

@@ -86,14 +86,22 @@ export default function Page() {
             <Cite id="medigap-ready" />
           </p>
           <p>
-            Most of these arise when other coverage you hold changes or ends. One is worth knowing
-            by name because people stumble into it without realising:
+            Most of these arise when other coverage you hold changes or ends. Two are worth knowing
+            by name because people stumble into them without realising:
           </p>
           <p>
             <strong>The Medicare Advantage trial right.</strong> If you dropped a Medigap policy to
             try a Medicare Advantage plan for the first time, have been in it less than a year, and
             want to come back, you have a guaranteed issue right to buy your former policy back if
-            the company still sells it — and if not, to buy Plan A, B, D, G, K or L in your state.
+            the company still sells it — and if not, to buy Plan A, B, D, G, K or L in your state
+            (or C or F, if you were eligible for Medicare before 1 January 2020).
+            <Cite id="medigap-ready" />
+          </p>
+          <p>
+            <strong>The first-year Medicare Advantage trial right.</strong> If you joined a
+            Medicare Advantage plan when you were first eligible for Medicare at 65 and leave it
+            within the first year, you can buy any Medigap policy sold in your state, subject to
+            the same 2020 rule for Plans C and F.
             <Cite id="medigap-ready" />
           </p>
           <p>

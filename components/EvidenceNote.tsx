@@ -3,7 +3,7 @@
  * read by a 66-year-old comparing plans, not by an analyst.
  */
 export function EvidenceNote({
-  title = "Why there are no premiums on this page yet",
+  title = "Why some figures here are unverified or missing",
   children,
 }: {
   title?: string;
@@ -21,10 +21,11 @@ export function EvidenceNote({
       </p>
       {children ?? (
         <p>
-          We publish a premium or a rate increase only after we have found the carrier&rsquo;s
-          filing in the state&rsquo;s public records and linked to it on the page. Until that
-          check is done for this plan and state, we show you the structure of what we track and
-          leave the numbers off. A number without a source is worse than no number.
+          A premium or rate increase is shown as filing-confirmed only after we have found the
+          carrier&rsquo;s filing in the state&rsquo;s public records and linked to it on the page.
+          Until that check is done, a figure from our research data is labelled unverified, with
+          the scenario it describes, and anything we cannot stand behind is left off with the
+          reason shown. Neither is a quote.
         </p>
       )}
     </div>

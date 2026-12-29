@@ -36,7 +36,7 @@ export default function OpenGraphImage() {
             Medicare Supplement rate research, filing by filing.
           </div>
           <div style={{ fontSize: 28, color: "#bcd6ea", maxWidth: 880, lineHeight: 1.4 }}>
-            What carriers filed with state regulators — cited, or not published.
+            What carriers filed with state regulators — cited, or clearly labelled unverified.
           </div>
         </div>
 

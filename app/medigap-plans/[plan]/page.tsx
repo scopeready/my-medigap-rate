@@ -99,7 +99,12 @@ export default async function PlanPage({ params }: Props) {
                 who first became eligible for Medicare on or after 1 January 2020. If you were
                 eligible before that date you can still buy it where a carrier still offers it. For
                 everyone else, the closest open equivalent is{" "}
-                <Link href="/medigap-plans/plan-g">Plan G</Link>.
+                {p.slug === "high-deductible-plan-f" ? (
+                  <Link href="/medigap-plans/high-deductible-plan-g">High-Deductible Plan G</Link>
+                ) : (
+                  <Link href="/medigap-plans/plan-g">Plan G</Link>
+                )}
+                .
               </>
             )}
           </p>
@@ -135,10 +140,8 @@ export default async function PlanPage({ params }: Props) {
           <>
             <h2>Rate history for {p.name}</h2>
             <p style={{ maxWidth: "64ch" }}>
-              {p.name} is too thinly sold in most markets to support a per-state rate-history page
-              — in many states only one or two carriers file on it, and a trend line drawn through
-              one filing is not a trend. We track the four blocks with enough competing filings to
-              read honestly:{" "}
+              We publish per-state rate history only for the plans our research data carries
+              filed-increase history for:{" "}
               {ROUTED_PLANS.map((r, i) => (
                 <span key={r.slug}>
                   {i > 0 && (i === ROUTED_PLANS.length - 1 ? " and " : ", ")}

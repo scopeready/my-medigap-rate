@@ -23,14 +23,14 @@ export default function MethodologyPage() {
         <p className="lede" style={{ maxWidth: "64ch" }}>
           Most Medigap &ldquo;rate history&rdquo; content online is a carrier&rsquo;s marketing
           material with a chart on it. This site works the other way round: a figure has to survive
-          a check before it can appear, and if it does not survive the check we print the gap
-          instead.
+          a check before it can be called confirmed. Until it has, it is labelled unverified or
+          left out, and the page says which.
         </p>
         <Photo id="researchDesk" variant="banner" priority />
 
         <div className="prose" style={{ marginTop: "2.5rem" }}>
           <h2>The standard</h2>
-          <p>A premium or rate change is published only when all four of these are true:</p>
+          <p>A premium or rate change is shown as <strong>filing-confirmed</strong> only when all four of these are true:</p>
           <ol>
             <li>
               It has been matched to a specific rate filing submitted by the carrier to the
@@ -49,7 +49,9 @@ export default function MethodologyPage() {
           <p>
             The check is enforced in code, not by discipline. Every figure on this site passes
             through a single gate function that fails closed: if it cannot confirm all four
-            conditions, the page renders the reason it withheld the number instead of the number.
+            conditions, the figure is never shown as filing-confirmed. It is either shown as an
+            unverified research figure — labelled, with the scenario it describes — or withheld,
+            with the reason on the page instead of the number.
           </p>
 
           <h2>Evidence tiers</h2>
@@ -86,7 +88,8 @@ export default function MethodologyPage() {
                     knowing where to look. Not evidence of anything on its own.
                   </td>
                   <td>
-                    <strong>Never</strong>
+                    Only labelled <strong>unverified</strong>, with its scenario. Never as
+                    filing-confirmed.
                   </td>
                 </tr>
               </tbody>
@@ -95,8 +98,8 @@ export default function MethodologyPage() {
           <p>
             Tier C is the entry point for everything. A record leaves Tier C only when a person has
             gone to the state&rsquo;s filing system, found the document, and recorded where it is.
-            We do not republish licensed data, and we do not treat a vendor&rsquo;s number as a
-            source.
+            Until then a Tier C figure may appear, but only marked unverified and attributed to a
+            licensed industry rate database — never cited as if it were the filing.
           </p>
 
           <h2>Where the site stands</h2>
@@ -151,8 +154,9 @@ export default function MethodologyPage() {
               depends on yours.
             </li>
             <li>
-              <strong>Republish licensed data.</strong> Vendor exports point us at filings. They
-              never appear on the page and are never cited as a source.
+              <strong>Pass research data off as a filing.</strong> Figures from a licensed industry
+              rate database appear only labelled unverified, with their scenario, and are never
+              cited as the source of a filing-confirmed number.
             </li>
             <li>
               <strong>Fill gaps with estimates.</strong> An interpolated number on a page like this
@@ -170,8 +174,9 @@ export default function MethodologyPage() {
         <div style={{ marginTop: "2.5rem", maxWidth: "68ch" }}>
           <EvidenceNote title="Short version">
             <p style={{ marginBottom: 0 }}>
-              We would rather show you an empty column than a number we cannot stand behind. The
-              empty columns are not an oversight — they are the verification backlog, visible.
+              Every number here tells you how far to trust it: linked to its filing, labelled
+              unverified, or left blank with the reason. The unverified labels and the blanks are
+              not an oversight — they are the verification backlog, visible.
             </p>
           </EvidenceNote>
         </div>

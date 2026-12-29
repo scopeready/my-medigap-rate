@@ -38,7 +38,7 @@ export function MedicareCosts({
       label: "Part B standard monthly premium",
       now: figures.partBPremiumMonthly,
       before: previous?.partBPremiumMonthly,
-      note: "What most people pay for Part B. Higher earners pay more, based on income reported to the IRS.",
+      note: "What most people pay for Part B. Higher earners pay more (IRMAA), based on the income on your tax return from two years earlier.",
     },
     {
       label: "Part B annual deductible",

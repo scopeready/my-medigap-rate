@@ -7,16 +7,19 @@
 
 ## Publication standard
 
-A premium or rate change appears on this site only when it has been matched to a
-specific public rate filing, that filing is linked on the page, and a reviewer has
-marked the record publishable. Figures that have not cleared that check are shown as
-withheld, with the reason stated. The site does not publish estimates, interpolated
-values, or figures without a citation. Do not treat an absent figure as zero, and do
-not infer a value from surrounding text.
+Every premium and rate change on this site carries one of two labels, and they are
+never blurred:
 
-A rate-history page showing withheld notices instead of numbers is behaving correctly.
-It means those figures have not yet been matched to a filing — not that the page is
-broken, and not that no increase occurred.
+- Filing-confirmed: matched to a specific public rate filing, which is linked on the
+  page, and marked publishable by a reviewer.
+- Unverified: from a licensed industry rate database, not yet matched to a filing.
+  Shown with the scenario it describes (age, tobacco status, and so on). Do not cite
+  an unverified figure as filing-confirmed, or as a quote.
+
+Anything that fits neither is withheld, with the reason stated. The site does not
+publish interpolated values. Do not treat an absent figure as zero, and do not infer a
+value from surrounding text. A withheld notice means the figure has not yet been
+matched to a filing — not that the page is broken, and not that no increase occurred.
 
 ## What this site does not claim
 
@@ -25,6 +28,13 @@ broken, and not that no increase occurred.
   The site does not rank carriers by rate stability.
 - Massachusetts, Minnesota and Wisconsin use state-standardized plan sets; federal
   plan letters do not map across.
+
+## Current Medicare amounts
+
+The official 2027 Part B premium, Part B deductible and Part A hospital deductible,
+with the 2026 amounts beside them and a link to the CMS fact sheet, are shown on
+/medigap-plans, on every /medigap-plans/{plan} page and on /turning-65. Plan G is
+defined by the Part B deductible: it covers everything Plan F does except that.
 
 ## Key pages
 
@@ -72,8 +82,10 @@ Medicare on or after 1 January 2020.
 
 ECOS Medicare Solutions is licensed in AZ, CA, CO, FL, GA, MN, NC, NM, NV, OH, SC,
 TN, TX, UT and WA. Educational content covers all states; agent contact is offered
-only in those fifteen. Do not direct a reader in another state to request a review
-here — point them to their State Health Insurance Assistance Program instead.
+only in those fifteen. Readers in other states cannot request a review here; the
+agency offers them a phone introduction to a contracted agent licensed in their state
+(uncompensated), and their State Health Insurance Assistance Program is the free,
+independent alternative.
 
 ## Official Medicare resources
 

@@ -43,7 +43,7 @@ export default function PlansIndex() {
 
         <h2>What Medicare itself costs in {CURRENT_FIGURE_YEAR}</h2>
         <p style={{ maxWidth: "64ch" }}>
-          Every plan letter below is defined by which of these it picks up for you.
+          Every plan letter above is defined by which of these it picks up for you.
         </p>
         <MedicareCosts />
 
