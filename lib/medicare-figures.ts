@@ -29,6 +29,20 @@ export interface MedicareYearFigures {
   partBDeductible: number;
   /** Part A inpatient hospital deductible, per benefit period. */
   partAHospitalDeductible: number;
+  /** Part A hospital coinsurance per day, days 61-90 of a benefit period. */
+  partAHospitalCoinsuranceDay61to90?: number;
+  /** Skilled nursing facility coinsurance per day, days 21-100. */
+  snfCoinsuranceDay21to100?: number;
+  /**
+   * Annual deductible for High-Deductible Plans F and G (and legacy J). CMS
+   * publishes it separately from the Parts A & B fact sheet, so it carries its
+   * own source.
+   */
+  highDeductibleMedigap?: {
+    amount: number;
+    sourceUrl: string;
+    sourceTitle: string;
+  };
   /** CMS fact sheet these came from. */
   sourceUrl: string;
   sourceTitle: string;
@@ -54,15 +68,39 @@ const FIGURES: Record<number, MedicareYearFigures> = {
     partBPremiumMonthly: 202.9,
     partBDeductible: 283,
     partAHospitalDeductible: 1736,
+    partAHospitalCoinsuranceDay61to90: 434,
+    snfCoinsuranceDay21to100: 217,
+    highDeductibleMedigap: {
+      amount: 2950,
+      sourceUrl: "https://www.cms.gov/files/document/cy2026-medigap-high-deductible-options-fjg-pdf.pdf",
+      sourceTitle: "CY 2026 Medigap High Deductible Options F, J & G",
+    },
     sourceUrl: "https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles",
     sourceTitle: "2026 Medicare Parts A & B Premiums and Deductibles",
     accessed: "2026-08-30",
     announced: "2025-11-14",
   },
+  2027: {
+    year: 2027,
+    partBPremiumMonthly: 209.4,
+    partBDeductible: 292,
+    partAHospitalDeductible: 1776,
+    partAHospitalCoinsuranceDay61to90: 444,
+    snfCoinsuranceDay21to100: 222,
+    highDeductibleMedigap: {
+      amount: 3050,
+      sourceUrl: "https://www.cms.gov/files/document/cy-2027-medigap-high-deductible-options-fjg.pdf",
+      sourceTitle: "CY 2027 Medigap High Deductible Options F, J & G",
+    },
+    sourceUrl: "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+    sourceTitle: "2027 Medicare Parts A & B Premiums and Deductibles",
+    accessed: "2026-12-29",
+    announced: "2026-11-17",
+  },
 };
 
 /** The plan year the site currently publishes. Move this when a new year lands. */
-export const CURRENT_FIGURE_YEAR = 2026;
+export const CURRENT_FIGURE_YEAR = 2027;
 
 export const CURRENT_FIGURES: MedicareYearFigures = FIGURES[CURRENT_FIGURE_YEAR];
 
