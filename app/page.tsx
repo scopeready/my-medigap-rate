@@ -93,8 +93,9 @@ export default function HomePage() {
             <div className="card">
               <h3>Nothing published without a citation</h3>
               <p>
-                If we cannot point you at the filing a number came from, we do not print the
-                number. You will see gaps on this site. The gaps are the honest part.
+                A number we have matched to its public filing links to that filing. A number we
+                have not yet matched is labelled unverified, with the scenario it describes, and is
+                never passed off as confirmed. Anything else is withheld, with the reason shown.
               </p>
             </div>
           </div>
@@ -130,14 +131,14 @@ export default function HomePage() {
             ))}
           </ul>
           <p style={{ marginTop: "1.4rem" }}>
-            <Link href="/medigap-rate-history">All {STATES.length} states and territories &rarr;</Link>
+            <Link href="/medigap-rate-history">All 50 states and DC &rarr;</Link>
           </p>
         </div>
       </section>
 
       <section className="section">
         <div className="wrap">
-          <h2 style={{ marginTop: 0 }}>The plans worth comparing</h2>
+          <h2 style={{ marginTop: 0 }}>The plans we track state by state</h2>
           <div className="grid grid--pair" style={{ marginTop: "1.5rem" }}>
             {ROUTED_PLANS.map((p) => (
               <Link key={p.slug} className="card card--link" href={`/medigap-plans/${p.slug}`}>
@@ -167,7 +168,8 @@ export default function HomePage() {
           <EvidenceNote title="Where this site stands today">
             <p>
               We are working through a verification backlog: every carrier, plan and state has to
-              be matched to a public filing before its numbers go live.{" "}
+              be matched to a public filing before its numbers are shown as filing-confirmed. Until
+              then they are labelled unverified.{" "}
               {coverage.datasetPresent ? (
                 <>
                   Of {coverage.totalRecords.toLocaleString()} records in the research database,{" "}

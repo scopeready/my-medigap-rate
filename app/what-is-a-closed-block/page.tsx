@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -39,6 +40,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "What is a closed block" }]} />
         <h1 style={{ marginTop: 0 }}>What is a closed block?</h1>
+        <ArticleMeta path="/what-is-a-closed-block" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           It is the reason two people with the same insurance company, the same plan letter and the
           same address can be paying premiums that differ by a hundred dollars a month — and why
@@ -119,7 +121,8 @@ export default function Page() {
             still selling, still taking in 65-year-olds.
           </p>
           <p>
-            Our own research corpus shows this clearly. In Ohio, two entities selling under the
+            Our own research data shows this clearly (the figures below are unverified — not yet
+            matched to the filings). In Ohio, two entities selling under the
             same well-known brand, on the same plan letter, with increases effective the same day
             each June, ran like this over three consecutive years: one at roughly 10%, then 20%,
             then 36%; the other at roughly 11%, then 14%, then 15%. A customer of the first would
@@ -137,7 +140,8 @@ export default function Page() {
             These get conflated constantly, and they are different things.
           </p>
           <p>
-            Plan C and Plan F are not available to people who turned 65 on or after 1 January 2020,
+            Plan C and Plan F are not available to people who first became eligible for Medicare on or
+            after 1 January 2020,
             because federal law stopped new policies from covering the Part B deductible for people
             newly eligible from that date.
             <Cite id="medigap-compare" /> That is a statutory change to what can be sold, not an

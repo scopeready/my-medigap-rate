@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -46,6 +47,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Switching Medigap plans" }]} />
         <h1 style={{ marginTop: 0 }}>Switching Medigap plans</h1>
+        <ArticleMeta path="/switching-medigap-plans" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           Most articles about switching assume you are allowed to. Whether you are is the whole
           question, and for a lot of people past 65 the answer is no — or not without answering
@@ -84,14 +86,22 @@ export default function Page() {
             <Cite id="medigap-ready" />
           </p>
           <p>
-            Most of these arise when other coverage you hold changes or ends. One is worth knowing
-            by name because people stumble into it without realising:
+            Most of these arise when other coverage you hold changes or ends. Two are worth knowing
+            by name because people stumble into them without realising:
           </p>
           <p>
             <strong>The Medicare Advantage trial right.</strong> If you dropped a Medigap policy to
             try a Medicare Advantage plan for the first time, have been in it less than a year, and
             want to come back, you have a guaranteed issue right to buy your former policy back if
-            the company still sells it — and if not, to buy Plan A, B, D, G, K or L in your state.
+            the company still sells it — and if not, to buy Plan A, B, D, G, K or L in your state
+            (or C or F, if you were eligible for Medicare before 1 January 2020).
+            <Cite id="medigap-ready" />
+          </p>
+          <p>
+            <strong>The first-year Medicare Advantage trial right.</strong> If you joined a
+            Medicare Advantage plan when you were first eligible for Medicare at 65 and leave it
+            within the first year, you can buy any Medigap policy sold in your state, subject to
+            the same 2020 rule for Plans C and F.
             <Cite id="medigap-ready" />
           </p>
           <p>
@@ -156,6 +166,13 @@ export default function Page() {
             may exclude the closed block you are trying to leave. <strong>Maine</strong> is
             widely described as year-round guaranteed issue and is not: each insurer picks one
             month a year, and only Plan A has to be offered in it.
+          </p>
+          <p>
+            The map is still moving. <strong>New Mexico</strong>&rsquo;s birthday rule takes effect
+            on 1 January 2027, and Delaware, Indiana, Rhode Island, Virginia, West Virginia and
+            Wyoming all added a rule in 2025 or 2026. <strong>Indiana</strong> shows why the label
+            alone misleads: its window moves you to a different insurer, but only into the same
+            plan letter.
           </p>
 
           <h2>The two traps in the mechanics</h2>

@@ -314,6 +314,8 @@ dl.facts dd { margin: 0; text-align: right; font-weight: 600; font-size: .93rem;
 .crumbs li:last-child::after { content: ""; }
 .crumbs a { color: var(--ink-3); text-decoration: none; }
 .crumbs a:hover { color: var(--brand); text-decoration: underline; }
+.article-meta { font-size: .86rem; color: var(--ink-3); margin: -.4rem 0 1.2rem; }
+.article-meta a { color: inherit; }
 
 /* ---------- footer ---------- */
 

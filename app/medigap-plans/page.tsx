@@ -4,11 +4,12 @@ import { PLANS } from "@/lib/plans";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Photo } from "@/components/Photo";
 import { MedicareCosts } from "@/components/MedicareCosts";
+import { CURRENT_FIGURE_YEAR } from "@/lib/medicare-figures";
 
 export const metadata: Metadata = {
-  title: "Medigap plans A through N",
+  title: `Medigap plans A through N compared (${CURRENT_FIGURE_YEAR})`,
   description:
-    "What each standardized Medicare Supplement plan covers, what it leaves you paying, and which plans are closed to people who became eligible for Medicare in 2020 or later.",
+    `What each standardized Medicare Supplement plan covers, what it leaves you paying, and which plans are closed to people who became eligible for Medicare in 2020 or later — with the official ${CURRENT_FIGURE_YEAR} Medicare deductibles each plan is measured against.`,
   alternates: { canonical: "/medigap-plans" },
 };
 
@@ -40,9 +41,9 @@ export default function PlansIndex() {
           ))}
         </div>
 
-        <h2>What Medicare itself costs this year</h2>
+        <h2>What Medicare itself costs in {CURRENT_FIGURE_YEAR}</h2>
         <p style={{ maxWidth: "64ch" }}>
-          Every plan letter below is defined by which of these it picks up for you.
+          Every plan letter above is defined by which of these it picks up for you.
         </p>
         <MedicareCosts />
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { MedicareCosts } from "@/components/MedicareCosts";
 import { Cite, SourceList } from "@/components/Cite";
@@ -46,6 +47,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Turning 65" }]} />
         <h1 style={{ marginTop: 0 }}>Turning 65</h1>
+        <ArticleMeta path="/turning-65" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           There are two enrollment windows, they are not the same length, they do not start on the
           same day, and missing them has entirely different consequences. Almost everything that
@@ -138,7 +140,7 @@ export default function Page() {
                 <tr>
                   <th scope="row">Does it come back?</th>
                   <td>No — special enrollment periods only</td>
-                  <td>No — guaranteed issue rights only</td>
+                  <td>No — guaranteed issue rights or a state switching rule only</td>
                 </tr>
               </tbody>
             </table>
@@ -187,7 +189,7 @@ export default function Page() {
 
           <h2>One thing that has changed</h2>
           <p>
-            If you turned 65 on or after 1 January 2020, Plan C and Plan F are not available to you.
+            If you first became eligible for Medicare on or after 1 January 2020, Plan C and Plan F are not available to you.
             Policies sold to people newly eligible from that date are not permitted to cover the
             Part B deductible.
             <Cite id="medigap-compare" /> People who were eligible before that date keep those plans

@@ -7,7 +7,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mymedigaprate.com").replace(/\/$/, ""),
   tagline: "Medicare Supplement rate research, filing by filing.",
   description:
-    "Independent research on Medicare Supplement (Medigap) premiums, rate-increase history and plan benefits — sourced from public insurance-department filings and published only after the filing is confirmed.",
+    "Independent research on Medicare Supplement (Medigap) premiums, rate-increase history and plan benefits — sourced from public insurance-department rate filings, with every figure labelled as filing-confirmed or unverified.",
 } as const;
 
 /** Third-party marketing organization behind the site (CMS/TPMO identification). */
@@ -27,7 +27,7 @@ export const GOVERNMENT_DISCLAIMER =
   "MyMedigapRate is a Medicare Supplement research resource operated by an independent, licensed insurance agency. We are not connected with or endorsed by the United States government or the federal Medicare program.";
 
 export const DATA_DISCLAIMER =
-  "Premiums shown on this site are published only after the underlying rate filing has been located in the issuing state's public filing system and cited on the page. Figures that have not yet cleared that check are labelled unverified and are never presented as a quote.";
+  "A premium marked filing-confirmed has been matched to the issuing state's public rate filing, which is cited on the page. Figures that have not yet cleared that check are labelled unverified and are never presented as filing-confirmed or as a quote.";
 
 /**
  * Licensing and compensation disclosure. Required site-wide, not only on the
@@ -127,3 +127,19 @@ export const FORM_REDIRECT_URL = `${SITE.url}/thank-you`;
 
 /** Where the guide request form lands. Absolute, for the same reason. */
 export const GUIDE_REDIRECT_URL = `${SITE.url}/guide-sent`;
+
+/**
+ * The date the editorial pages were last reviewed end to end by the licensed
+ * agent who signs them. Rendered visibly by `ArticleMeta` and used as
+ * `dateModified` in its JSON-LD and as `lastModified` in the sitemap, so the
+ * three never disagree. Move it only after an actual review — a date that
+ * moves on every build is a freshness claim nobody made.
+ */
+export const CONTENT_REVIEWED = "2026-12-29";
+
+/** Stable JSON-LD node ids, so every page's schema points at one entity. */
+export const SCHEMA_IDS = {
+  organization: `${SITE.url}/#organization`,
+  website: `${SITE.url}/#website`,
+  author: `${SITE.url}/about#darin-weidauer`,
+} as const;

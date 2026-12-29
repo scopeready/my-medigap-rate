@@ -5,6 +5,7 @@ import { PLANS, ROUTED_PLANS, getPlan } from "@/lib/plans";
 import { STATES } from "@/lib/states";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicareCosts } from "@/components/MedicareCosts";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Faq, type FaqItem } from "@/components/Faq";
 import { CURRENT_FIGURES, PREVIOUS_FIGURES, dollars } from "@/lib/medicare-figures";
 import type { PlanInfo } from "@/lib/plans";
@@ -91,17 +92,6 @@ export default async function PlanPage({ params }: Props) {
 
   const faq = planFaq(p);
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: `Medicare Supplement ${p.name} (${CURRENT_FIGURES.year})`,
-    description: p.summary,
-    url: `${SITE.url}/medigap-plans/${p.slug}`,
-    dateModified: CURRENT_FIGURES.accessed,
-    about: { "@type": "Thing", name: `Medicare Supplement ${p.name}` },
-    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
-  };
-
   return (
     <section className="section">
       <div className="wrap">
@@ -114,6 +104,11 @@ export default async function PlanPage({ params }: Props) {
         />
 
         <h1 style={{ marginTop: 0 }}>Medigap {p.name}</h1>
+        <ArticleMeta
+          path={`/medigap-plans/${p.slug}`}
+          headline={`Medicare Supplement ${p.name}`}
+          description={p.summary}
+        />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           {p.summary}
         </p>
@@ -151,7 +146,12 @@ export default async function PlanPage({ params }: Props) {
                 who first became eligible for Medicare on or after 1 January 2020. If you were
                 eligible before that date you can still buy it where a carrier still offers it. For
                 everyone else, the closest open equivalent is{" "}
-                <Link href="/medigap-plans/plan-g">Plan G</Link>.
+                {p.slug === "high-deductible-plan-f" ? (
+                  <Link href="/medigap-plans/high-deductible-plan-g">High-Deductible Plan G</Link>
+                ) : (
+                  <Link href="/medigap-plans/plan-g">Plan G</Link>
+                )}
+                .
               </>
             )}
           </p>
@@ -187,10 +187,8 @@ export default async function PlanPage({ params }: Props) {
           <>
             <h2>Rate history for {p.name}</h2>
             <p style={{ maxWidth: "64ch" }}>
-              {p.name} is too thinly sold in most markets to support a per-state rate-history page
-              — in many states only one or two carriers file on it, and a trend line drawn through
-              one filing is not a trend. We track the plans with enough competing filings to read
-              honestly:{" "}
+              We publish per-state rate history only for the plans our research data carries
+              filed-increase history for:{" "}
               {ROUTED_PLANS.map((r, i) => (
                 <span key={r.slug}>
                   {i > 0 && (i === ROUTED_PLANS.length - 1 ? " and " : ", ")}
@@ -214,11 +212,6 @@ export default async function PlanPage({ params }: Props) {
           ))}
         </ul>
       </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
     </section>
   );
 }

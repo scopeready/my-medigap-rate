@@ -94,7 +94,7 @@ const SOURCE_LIST = [
     url: "https://www.medicare.gov/health-drug-plans/medigap/basics/compare-plan-benefits",
     accessed: "2026-08-30",
     claim:
-      "Plans C and F are unavailable to people who turned 65 on or after 1 January 2020; those eligible before that date may still buy or keep them.",
+      "Plans C and F are unavailable to people who first became eligible for Medicare on or after 1 January 2020; those eligible before that date may still buy or keep them.",
   },
   {
     id: "medigap-guide",

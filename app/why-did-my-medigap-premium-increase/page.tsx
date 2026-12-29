@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -49,7 +50,7 @@ const FAQ = [
   },
   {
     q: "Will switching companies fix it?",
-    a: "Sometimes. Outside your one-time six-month open enrollment window, and without a guaranteed issue right, an insurer can ask health questions and decline you. So the honest answer depends on your health and your state's rules, not on the rates alone.",
+    a: "Sometimes. Outside your one-time six-month open enrollment window, and without a guaranteed issue right or a state switching rule (some states, such as California and Oregon, give a yearly birthday window), an insurer can ask health questions and decline you. So the honest answer depends on your health and your state's rules, not on the rates alone.",
   },
 ];
 
@@ -73,6 +74,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Why my premium went up" }]} />
         <h1 style={{ marginTop: 0 }}>Why did my Medigap premium go up?</h1>
+        <ArticleMeta path="/why-did-my-medigap-premium-increase" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           There are only three reasons, and they stack on top of each other. Two of them are
           happening to everyone. The third one is the one worth doing something about — and it is
@@ -143,11 +145,13 @@ export default function Page() {
           <p>
             <strong>It is not really about the company either.</strong> This is the part that costs
             people money. A single brand can run one calm block of policies and one brutal one, in
-            the same state, on the same plan letter, at the same time. We can show you this
-            happening: in Ohio, two blocks sold under the same national brand — different legal
+            the same state, on the same plan letter, at the same time. Our research data
+            (unverified — not yet matched to the filings) shows it happening: in Ohio, two blocks sold under the same national brand — different legal
             entities, identified by different NAIC codes — took very different paths through the
             same three years. One ran roughly 10%, then 20%, then 36%. The other ran roughly 11%,
-            then 14%, then 15%. Same brand. Same state. Same plan letter. Same effective dates.
+            then 14%, then 15%. Same brand. Same state. Same plan letter. Same effective dates. Treat the
+            exact percentages as illustrative until they are filing-confirmed; the pattern is the
+            point.
           </p>
           <p>
             So &ldquo;is Carrier X a good company?&rdquo; is the wrong question, and any site that

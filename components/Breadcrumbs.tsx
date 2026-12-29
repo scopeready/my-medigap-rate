@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SITE } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 
 export interface Crumb {
   href?: string;
@@ -7,8 +8,9 @@ export interface Crumb {
 }
 
 /**
- * Breadcrumb trail plus its BreadcrumbList structured data, so search results
- * show the page's place in the site instead of a bare URL.
+ * Visible breadcrumbs plus the matching BreadcrumbList schema, emitted from the
+ * same items so the two cannot drift. The current page carries no href and so
+ * no `item`, which schema.org allows for the last position.
  */
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   const jsonLd = {
@@ -21,6 +23,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
       ...(c.href ? { item: `${SITE.url}${c.href === "/" ? "" : c.href}` } : {}),
     })),
   };
+
   return (
     <nav className="crumbs" aria-label="Breadcrumb">
       <ol>
@@ -30,11 +33,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           </li>
         ))}
       </ol>
-      <script
-        type="application/ld+json"
-        // Static, developer-authored JSON-LD; no user input reaches this string.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
     </nav>
   );
 }
