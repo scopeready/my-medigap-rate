@@ -19,7 +19,7 @@ interface Props {
   params: Promise<{ state: string; plan: string }>;
 }
 
-/** 51 states and territories x 4 routed plans = 204 statically generated pages. */
+/** STATES x ROUTED_PLANS statically generated pages (51 x 2 = 102 today). */
 export function generateStaticParams() {
   return STATES.flatMap((s) => ROUTED_PLANS.map((p) => ({ state: s.slug, plan: p.slug })));
 }

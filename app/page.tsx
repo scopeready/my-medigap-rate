@@ -137,7 +137,7 @@ export default function HomePage() {
 
       <section className="section">
         <div className="wrap">
-          <h2 style={{ marginTop: 0 }}>The four plans worth comparing</h2>
+          <h2 style={{ marginTop: 0 }}>The plans worth comparing</h2>
           <div className="grid grid--pair" style={{ marginTop: "1.5rem" }}>
             {ROUTED_PLANS.map((p) => (
               <Link key={p.slug} className="card card--link" href={`/medigap-plans/${p.slug}`}>

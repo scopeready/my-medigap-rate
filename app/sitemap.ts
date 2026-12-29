@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/what-is-a-closed-block"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/medigap-loss-ratios-explained"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/switching-medigap-plans"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/medicare-costs"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/turning-65"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/methodology"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/rate-review"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },

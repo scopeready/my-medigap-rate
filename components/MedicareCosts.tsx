@@ -26,14 +26,24 @@ function change(now: number, before: number | undefined) {
   return `${diff > 0 ? "up" : "down"} ${dollars(Math.abs(diff))} (${Math.abs(pct).toFixed(1)}%)`;
 }
 
+interface Row {
+  label: string;
+  now: number;
+  before: number | undefined;
+  note: string;
+}
+
 export function MedicareCosts({
   figures = CURRENT_FIGURES,
   previous = PREVIOUS_FIGURES,
+  showHighDeductible = false,
 }: {
   figures?: MedicareYearFigures;
   previous?: MedicareYearFigures;
+  /** Add the High-Deductible Plan F/G deductible row (the high-deductible plan pages). */
+  showHighDeductible?: boolean;
 }) {
-  const rows = [
+  const rows: Row[] = [
     {
       label: "Part B standard monthly premium",
       now: figures.partBPremiumMonthly,
@@ -53,6 +63,32 @@ export function MedicareCosts({
       note: "Per benefit period, not per year — you can owe it more than once in a calendar year. Every Medigap plan except Plan A covers at least part of it.",
     },
   ];
+
+  if (figures.partAHospitalCoinsuranceDay61to90 !== undefined) {
+    rows.push({
+      label: "Part A hospital coinsurance, days 61–90",
+      now: figures.partAHospitalCoinsuranceDay61to90,
+      before: previous?.partAHospitalCoinsuranceDay61to90,
+      note: "Per day, for a long hospital stay in one benefit period. Every Medigap plan covers it.",
+    });
+  }
+  if (figures.snfCoinsuranceDay21to100 !== undefined) {
+    rows.push({
+      label: "Skilled nursing facility coinsurance, days 21–100",
+      now: figures.snfCoinsuranceDay21to100,
+      before: previous?.snfCoinsuranceDay21to100,
+      note: "Per day. Plans A and B leave it with you; Plans K and L pay part of it; the others cover it.",
+    });
+  }
+  const hd = figures.highDeductibleMedigap;
+  if (showHighDeductible && hd) {
+    rows.push({
+      label: "High-Deductible Plan F and G annual deductible",
+      now: hd.amount,
+      before: previous?.highDeductibleMedigap?.amount,
+      note: "Set by CMS each year. You pay this much in Medicare-covered costs, the Part B deductible included, before the plan pays.",
+    });
+  }
 
   return (
     <div className="medicare-costs">
@@ -90,6 +126,14 @@ export function MedicareCosts({
         <a href={figures.sourceUrl} rel="noopener noreferrer" target="_blank">
           {figures.sourceTitle}
         </a>
+        {showHighDeductible && hd && (
+          <>
+            ; high-deductible amount:{" "}
+            <a href={hd.sourceUrl} rel="noopener noreferrer" target="_blank">
+              {hd.sourceTitle}
+            </a>
+          </>
+        )}
         . These change every year and are set by Medicare, not by any insurance company — no
         Medigap policy alters them. Confirm the current amount at{" "}
         <a href="https://www.medicare.gov/basics/costs/medicare-costs" rel="noopener noreferrer" target="_blank">
