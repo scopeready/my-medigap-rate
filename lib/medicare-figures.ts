@@ -59,10 +59,20 @@ const FIGURES: Record<number, MedicareYearFigures> = {
     accessed: "2026-08-30",
     announced: "2025-11-14",
   },
+  2027: {
+    year: 2027,
+    partBPremiumMonthly: 209.4,
+    partBDeductible: 292,
+    partAHospitalDeductible: 1776,
+    sourceUrl: "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+    sourceTitle: "2027 Medicare Parts A & B Premiums and Deductibles",
+    accessed: "2026-12-29",
+    announced: "2026-11-17",
+  },
 };
 
 /** The plan year the site currently publishes. Move this when a new year lands. */
-export const CURRENT_FIGURE_YEAR = 2026;
+export const CURRENT_FIGURE_YEAR = 2027;
 
 export const CURRENT_FIGURES: MedicareYearFigures = FIGURES[CURRENT_FIGURE_YEAR];
 
