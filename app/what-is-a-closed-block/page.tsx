@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -39,6 +40,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "What is a closed block" }]} />
         <h1 style={{ marginTop: 0 }}>What is a closed block?</h1>
+        <ArticleMeta path="/what-is-a-closed-block" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           It is the reason two people with the same insurance company, the same plan letter and the
           same address can be paying premiums that differ by a hundred dollars a month — and why

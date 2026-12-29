@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
 import { GuideCta } from "@/components/GuideCta";
@@ -39,6 +40,7 @@ export default function Page() {
           items={[{ href: "/", label: "Home" }, { label: "How Medigap rates work" }]}
         />
         <h1 style={{ marginTop: 0 }}>How Medigap rates work</h1>
+        <ArticleMeta path="/how-medigap-rates-work" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           Two different things raise a Medigap premium, and they are not the same thing. Telling
           them apart is the difference between a policy that ages gracefully and one that becomes

@@ -1,24 +1,28 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { CONTENT_REVIEWED, SITE } from "@/lib/site";
 import { STATES } from "@/lib/states";
 import { PLANS, ROUTED_PLANS } from "@/lib/plans";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  // Editorial and plan pages carry the date they were last reviewed, not the
+  // build date: a sitemap that says everything changed on every deploy teaches
+  // crawlers to ignore lastmod. Data pages still change with each data build.
+  const reviewed = new Date(`${CONTENT_REVIEWED}T00:00:00Z`);
   const url = (p: string) => `${SITE.url}${p}`;
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: url("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: url("/medigap-rate-history"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
-    { url: url("/medigap-plans"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/medigap-plans"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
     // Editorial guides. High priority: they answer the question the audience
     // actually searches, and unlike the data pages they are complete today.
-    { url: url("/why-did-my-medigap-premium-increase"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: url("/how-medigap-rates-work"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/what-is-a-closed-block"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/medigap-loss-ratios-explained"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/switching-medigap-plans"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    { url: url("/turning-65"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/why-did-my-medigap-premium-increase"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.9 },
+    { url: url("/how-medigap-rates-work"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/what-is-a-closed-block"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/medigap-loss-ratios-explained"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/switching-medigap-plans"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
+    { url: url("/turning-65"), lastModified: reviewed, changeFrequency: "monthly", priority: 0.8 },
     { url: url("/methodology"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: url("/rate-review"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: url("/retirement-guide"), lastModified: now, changeFrequency: "monthly", priority: 0.9 },
@@ -30,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const planPages: MetadataRoute.Sitemap = PLANS.map((p) => ({
     url: url(`/medigap-plans/${p.slug}`),
-    lastModified: now,
+    lastModified: reviewed,
     changeFrequency: "monthly",
     priority: 0.6,
   }));

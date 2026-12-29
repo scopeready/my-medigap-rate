@@ -59,10 +59,20 @@ const FIGURES: Record<number, MedicareYearFigures> = {
     accessed: "2026-08-30",
     announced: "2025-11-14",
   },
+  2027: {
+    year: 2027,
+    partBPremiumMonthly: 209.4,
+    partBDeductible: 292,
+    partAHospitalDeductible: 1776,
+    sourceUrl: "https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles",
+    sourceTitle: "2027 Medicare Parts A & B Premiums and Deductibles",
+    accessed: "2026-12-29",
+    announced: "2026-11-17",
+  },
 };
 
 /** The plan year the site currently publishes. Move this when a new year lands. */
-export const CURRENT_FIGURE_YEAR = 2026;
+export const CURRENT_FIGURE_YEAR = 2027;
 
 export const CURRENT_FIGURES: MedicareYearFigures = FIGURES[CURRENT_FIGURE_YEAR];
 
@@ -79,7 +89,7 @@ export const FIGURE_YEARS: number[] = Object.keys(FIGURES)
 export const PREVIOUS_FIGURES: MedicareYearFigures | undefined =
   figuresFor(CURRENT_FIGURE_YEAR - 1);
 
-/** Whole dollars unless the value has cents, e.g. "$202.90" but "$283". */
+/** Whole dollars unless the value has cents, e.g. "$209.40" but "$292". */
 export function dollars(n: number): string {
   const hasCents = Math.round(n * 100) % 100 !== 0;
   return n.toLocaleString("en-US", {

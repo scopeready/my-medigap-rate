@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -32,6 +33,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Loss ratios explained" }]} />
         <h1 style={{ marginTop: 0 }}>Medigap loss ratios explained</h1>
+        <ArticleMeta path="/medigap-loss-ratios-explained" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           One number tells you more about whether your premium is going to rise than any review or
           star rating: how much of the premium that block collects is already going back out as

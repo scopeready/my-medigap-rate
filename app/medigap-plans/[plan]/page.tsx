@@ -5,6 +5,8 @@ import { PLANS, ROUTED_PLANS, getPlan } from "@/lib/plans";
 import { STATES } from "@/lib/states";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { MedicareCosts } from "@/components/MedicareCosts";
+import { ArticleMeta } from "@/components/ArticleMeta";
+import { CURRENT_FIGURE_YEAR } from "@/lib/medicare-figures";
 import { SITE } from "@/lib/site";
 
 interface Props {
@@ -22,9 +24,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = getPlan(plan);
   if (!p) return {};
   return {
-    title: `Medigap ${p.name}`,
-    description: `${p.summary} What ${p.name} covers, what you still pay, and where to read its rate-filing history state by state.`,
+    title: `Medigap ${p.name}: coverage and ${CURRENT_FIGURE_YEAR} costs`,
+    description: `${p.summary} What ${p.name} covers, what you still pay against the ${CURRENT_FIGURE_YEAR} Medicare deductibles, and where to read its rate-filing history state by state.`,
     alternates: { canonical: `/medigap-plans/${p.slug}` },
+    openGraph: {
+      title: `Medigap ${p.name} (${CURRENT_FIGURE_YEAR}) | ${SITE.name}`,
+      description: p.summary,
+      url: `${SITE.url}/medigap-plans/${p.slug}`,
+      type: "article",
+    },
   };
 }
 
@@ -36,15 +44,6 @@ export default async function PlanPage({ params }: Props) {
   if (!p) notFound();
 
   const routed = ROUTED_PLANS.some((r) => r.slug === p.slug);
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: `Medicare Supplement ${p.name}`,
-    description: p.summary,
-    url: `${SITE.url}/medigap-plans/${p.slug}`,
-    isPartOf: { "@type": "WebSite", name: SITE.name, url: SITE.url },
-  };
 
   return (
     <section className="section">
@@ -58,6 +57,11 @@ export default async function PlanPage({ params }: Props) {
         />
 
         <h1 style={{ marginTop: 0 }}>Medigap {p.name}</h1>
+        <ArticleMeta
+          path={`/medigap-plans/${p.slug}`}
+          headline={`Medicare Supplement ${p.name}`}
+          description={p.summary}
+        />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           {p.summary}
         </p>
@@ -155,11 +159,6 @@ export default async function PlanPage({ params }: Props) {
           ))}
         </ul>
       </div>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
     </section>
   );
 }

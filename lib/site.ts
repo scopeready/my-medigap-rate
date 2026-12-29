@@ -127,3 +127,19 @@ export const FORM_REDIRECT_URL = `${SITE.url}/thank-you`;
 
 /** Where the guide request form lands. Absolute, for the same reason. */
 export const GUIDE_REDIRECT_URL = `${SITE.url}/guide-sent`;
+
+/**
+ * The date the editorial pages were last reviewed end to end by the licensed
+ * agent who signs them. Rendered visibly by `ArticleMeta` and used as
+ * `dateModified` in its JSON-LD and as `lastModified` in the sitemap, so the
+ * three never disagree. Move it only after an actual review — a date that
+ * moves on every build is a freshness claim nobody made.
+ */
+export const CONTENT_REVIEWED = "2026-12-29";
+
+/** Stable JSON-LD node ids, so every page's schema points at one entity. */
+export const SCHEMA_IDS = {
+  organization: `${SITE.url}/#organization`,
+  website: `${SITE.url}/#website`,
+  author: `${SITE.url}/about#darin-weidauer`,
+} as const;

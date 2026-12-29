@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { MedicareCosts } from "@/components/MedicareCosts";
 import { Cite, SourceList } from "@/components/Cite";
@@ -46,6 +47,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Turning 65" }]} />
         <h1 style={{ marginTop: 0 }}>Turning 65</h1>
+        <ArticleMeta path="/turning-65" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           There are two enrollment windows, they are not the same length, they do not start on the
           same day, and missing them has entirely different consequences. Almost everything that

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -46,6 +47,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Switching Medigap plans" }]} />
         <h1 style={{ marginTop: 0 }}>Switching Medigap plans</h1>
+        <ArticleMeta path="/switching-medigap-plans" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           Most articles about switching assume you are allowed to. Whether you are is the whole
           question, and for a lot of people past 65 the answer is no — or not without answering

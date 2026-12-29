@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArticleMeta } from "@/components/ArticleMeta";
 import { Photo } from "@/components/Photo";
 import { Cite, SourceList } from "@/components/Cite";
 import { LeadCta } from "@/components/LeadCta";
@@ -73,6 +74,7 @@ export default function Page() {
       <div className="wrap">
         <Breadcrumbs items={[{ href: "/", label: "Home" }, { label: "Why my premium went up" }]} />
         <h1 style={{ marginTop: 0 }}>Why did my Medigap premium go up?</h1>
+        <ArticleMeta path="/why-did-my-medigap-premium-increase" headline={TITLE} description={DESCRIPTION} />
         <p className="lede" style={{ maxWidth: "64ch" }}>
           There are only three reasons, and they stack on top of each other. Two of them are
           happening to everyone. The third one is the one worth doing something about — and it is

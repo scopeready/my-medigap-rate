@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { ORG, SITE } from "@/lib/site";
+import { ORG, SCHEMA_IDS, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -38,9 +38,9 @@ export const viewport: Viewport = {
 
 const ga = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
-const organizationJsonLd = {
-  "@context": "https://schema.org",
+const organization = {
   "@type": "InsuranceAgency",
+  "@id": SCHEMA_IDS.organization,
   name: ORG.legalName,
   alternateName: SITE.name,
   url: SITE.url,
@@ -53,12 +53,8 @@ const organizationJsonLd = {
     "Medigap premium comparison",
   ],
   publishingPrinciples: `${SITE.url}/methodology`,
-  founder: {
-    "@type": "Person",
-    name: ORG.agent,
-    jobTitle: "Licensed Insurance Agent",
-    identifier: `NPN ${ORG.npn}`,
-  },
+  logo: `${SITE.url}/favicon.svg`,
+  founder: { "@id": SCHEMA_IDS.author },
   /**
    * The agency's other properties. This is an entity statement, not a link
    * campaign: it tells search and answer engines that these sites are one
@@ -81,6 +77,35 @@ const organizationJsonLd = {
   ],
 };
 
+/** The licensed agent who signs the editorial pages (see `ArticleMeta`). */
+const author = {
+  "@type": "Person",
+  "@id": SCHEMA_IDS.author,
+  name: ORG.agent,
+  jobTitle: "Licensed Insurance Agent",
+  identifier: `NPN ${ORG.npn}`,
+  url: `${SITE.url}/about`,
+  worksFor: { "@id": SCHEMA_IDS.organization },
+  knowsAbout: ["Medicare Supplement insurance", "Medicare enrollment", "Medigap rate filings"],
+  sameAs: ["https://www.myecos360.com/darin-weidauer"],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": SCHEMA_IDS.website,
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: "en-US",
+  publisher: { "@id": SCHEMA_IDS.organization },
+};
+
+/** One graph, so pages can reference these nodes by @id instead of repeating them. */
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [organization, author, website],
+};
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
@@ -94,7 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           // Static, developer-authored JSON-LD; no user input reaches this string.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
         {ga && (
           <>
